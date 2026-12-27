@@ -4,11 +4,19 @@
   <meta charset="utf-8">
   <title></title>
   <style>
-    body, button { margin: 0; padding: 0; width: 100vw; height: 100vh; background: #000; border: none; outline: none; }
+    body, button { margin: 0; padding: 0; width: 100vw; height: 100vh; background: #000; border: none; outline: none; cursor: none; }
   </style>
 </head>
 <body>
-  <button id="b" onclick="document.getElementById('a').play()"></button>
-  <audio id="a" src="a.mp3" autoplay loop></audio>
+  <button id="b" autofocus onclick="document.getElementById('a').play()"></button>
+  <audio id="a" src="muzika.mp3" loop preload="auto"></audio>
+  <script>
+    const a = document.getElementById('a');
+    const b = document.getElementById('b');
+    window.onload = () => b.focus();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') a.play();
+    });
+  </script>
 </body>
 </html>
