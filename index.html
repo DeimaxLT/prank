@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <title></title>
-  <style>
-    body { margin: 0; background-color: #000; }
-  </style>
+  <style>body { margin: 0; background: #000; overflow: hidden; }</style>
 </head>
 <body>
-  <audio id="a" src="a.mp3" autoplay loop></audio>
+  <audio id="a" src="a.mp3" autoplay loop preload="auto"></audio>
   <script>
-    const audio = document.getElementById('a');
-    audio.play().catch(() => {
-      document.addEventListener('click', () => audio.play(), { once: true });
-      document.addEventListener('keydown', () => audio.play(), { once: true });
-    });
+    const a = document.getElementById('a');
+    const playAudio = () => {
+      a.play().catch(() => {});
+    };
+    window.addEventListener('load', playAudio);
+    ['click', 'keydown', 'mousedown', 'touchstart'].forEach(evt => 
+      document.addEventListener(evt, playAudio, { once: true })
+    );
   </script>
 </body>
 </html>
