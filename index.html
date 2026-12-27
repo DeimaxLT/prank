@@ -3,19 +3,12 @@
 <head>
   <meta charset="utf-8">
   <title></title>
-  <style>body { margin: 0; background: #000; overflow: hidden; }</style>
+  <style>
+    body, button { margin: 0; padding: 0; width: 100vw; height: 100vh; background: #000; border: none; outline: none; }
+  </style>
 </head>
 <body>
-  <audio id="a" src="a.mp3" autoplay loop preload="auto"></audio>
-  <script>
-    const a = document.getElementById('a');
-    const playAudio = () => {
-      a.play().catch(() => {});
-    };
-    window.addEventListener('load', playAudio);
-    ['click', 'keydown', 'mousedown', 'touchstart'].forEach(evt => 
-      document.addEventListener(evt, playAudio, { once: true })
-    );
-  </script>
+  <button id="b" onclick="document.getElementById('a').play()"></button>
+  <audio id="a" src="a.mp3" autoplay loop></audio>
 </body>
 </html>
